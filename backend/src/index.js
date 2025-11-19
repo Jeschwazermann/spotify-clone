@@ -3,11 +3,12 @@ import dotenv from "dotenv";
 import { clerkMiddleware } from "@clerk/express";
 import fileUpload from "express-fileupload";
 import path from "path";
+import cors from "cors";
 
 import userRoutes from "./routes/user.route.js ";
 import authRoutes from "./routes/auth.route.js ";
 import adminRoutes from "./routes/admin.route.js ";
-import songRoutes from "./routes/songs.route.js";
+import songRoutes from "./routes/song.route.js";
 import albumRoutes from "./routes/album.route.js";
 import statRoutes from "./routes/stat.route.js";
 import mongoConnect from "./lib/db.js";
@@ -16,6 +17,13 @@ dotenv.config();
 const __dirname = path.resolve();
 const app = express();
 const PORT = process.env.PORT || 4200;
+
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use(clerkMiddleware()); //this adds auth to req.object => req.auth.userId
@@ -43,7 +51,7 @@ app.use((err, req, res, next) => {
     message:
       process.env.NODE_ENV === "production"
         ? "Internal server error"
-        : err.essage,
+        : err.message,
   });
 });
 
