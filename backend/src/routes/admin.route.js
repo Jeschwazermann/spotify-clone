@@ -4,6 +4,7 @@ import {
   createAlbum,
   deleteAlbum,
   deleteSong,
+  checkAdmin,
 } from "../controllers/admin.controller.js";
 
 const router = Router();
